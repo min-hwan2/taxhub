@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paycheck Calculator 2026: Free Take-Home Pay & Salary Calculator (All States)</title>
+<meta name="description" content="Free 2026 paycheck calculator. Enter your salary and instantly see your take-home pay after federal tax, Social Security, Medicare, and state tax. Updated with the latest IRS 2026 tax brackets.">
+<meta name="keywords" content="paycheck calculator, take home pay calculator, salary calculator, 2026 tax calculator, net pay calculator, federal tax calculator">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paycheck Calculator 2026: Free Take-Home Pay & Salary Calculator">
+<meta property="og:description" content="Calculate your exact 2026 take-home pay after federal tax, FICA, and state tax in seconds.">
+<meta property="og:url" content="https://example.com/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 Paycheck Calculator",
+  "url": "https://example.com/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free calculator that estimates 2026 US take-home pay after federal tax, FICA, and state tax."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is take-home pay calculated in the US?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take-home pay is your gross salary minus federal income tax, Social Security tax (6.2%), Medicare tax (1.45%), any applicable state income tax, and pre-tax deductions such as 401(k) contributions or health insurance premiums."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 2026 Social Security wage base?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 2026, Social Security tax applies to the first $184,500 of wages. Earnings above that amount are not subject to the 6.2% Social Security tax, though Medicare tax continues to apply with no cap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 2026 standard deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2026 standard deduction is $16,100 for single filers and $32,200 for married couples filing jointly, per IRS Revenue Procedure 2025-32."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which states have no income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nine states currently levy no state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --apple-blue: #0071e3;
+    --apple-gray: #f5f5f7;
+    --apple-text: #1d1d1f;
+    --apple-muted: #86868b;
+    --apple-border: #d2d2d7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    color: var(--apple-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--apple-border);
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 18px; font-weight: 700; color: var(--apple-text); text-decoration: none; }
+  nav a { margin-left: 1.5rem; font-size: 14px; color: var(--apple-text); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--apple-blue); }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+  .hero { text-align: center; padding: 2.5rem 1rem 1rem; }
+  h1 { font-size: 30px; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+  .hero p { color: var(--apple-muted); font-size: 16px; max-width: 520px; margin: 0 auto; }
+  .card { background: var(--apple-gray); border-radius: 18px; padding: 1.5rem; margin: 1.5rem 0; }
+  .form-group { margin-bottom: 1.2rem; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 0.5rem; }
+  .input-group { position: relative; }
+  .input-group span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-weight: 500; color: var(--apple-muted); }
+  input[type="number"], select {
+    width: 100%; padding: 0.8rem 1rem 0.8rem 2rem; border-radius: 12px; border: 1px solid var(--apple-border); background: #ffffff; font-size: 16px; box-sizing: border-box; outline: none;
+  }
+  select { padding-left: 1rem; }
+  input:focus, select:focus { border-color: var(--apple-blue); }
+  .btn-calc { width: 100%; background: var(--apple-blue); color: #ffffff; border: none; padding: 1rem; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .btn-calc:hover { opacity: 0.9; }
+  .result-box { display: none; background: #ffffff; border: 1px solid var(--apple-border); border-radius: 18px; padding: 1.5rem; margin-top: 1.5rem; }
+  .result-title { font-size: 20px; font-weight: 700; margin-bottom: 1rem; border-bottom: 2px solid var(--apple-text); padding-bottom: 0.5rem; }
+  .result-row { display: flex; justify-content: space-between; padding: 0.6rem 0; font-size: 15px; border-bottom: 1px solid var(--apple-gray); }
+  .result-row.total { font-size: 18px; font-weight: 700; border-bottom: none; color: var(--apple-blue); background: var(--apple-gray); padding: 1rem; border-radius: 10px; margin-top: 0.5rem; }
+  .deduction-title { font-size: 14px; font-weight: 700; color: var(--apple-muted); margin-top: 1rem; text-transform: uppercase; }
+  .disclaimer { font-size: 12px; color: var(--apple-muted); margin-top: 1rem; padding: 0.8rem; background: var(--apple-gray); border-radius: 10px; }
+
+  .ad-slot { max-width: 680px; margin: 2rem auto; padding: 1rem; text-align: center; color: var(--apple-muted); font-size: 12px; border: 1px dashed var(--apple-border); border-radius: 8px; }
+
+  .content { margin-top: 3rem; border-top: 1px solid var(--apple-border); padding-top: 2rem; }
+  .content h2 { font-size: 22px; font-weight: 700; margin: 2rem 0 1rem; }
+  .content h3 { font-size: 17px; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+  .content p, .content li { font-size: 15px; color: #333; margin-bottom: 0.8rem; }
+  .content table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 14px; }
+  .content th, .content td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--apple-border); }
+  .content th { color: var(--apple-muted); font-weight: 600; }
+
+  .faq-item { margin-bottom: 1.2rem; }
+  .faq-item h3 { margin-bottom: 0.3rem; }
+
+  footer { margin-top: 3rem; padding: 2rem 1rem; text-align: center; border-top: 1px solid var(--apple-border); background: var(--apple-gray); }
+  footer a { color: var(--apple-muted); text-decoration: none; margin: 0 0.6rem; font-size: 13px; }
+  footer a:hover { color: var(--apple-blue); }
+  footer .copy { margin-top: 1rem; font-size: 12px; color: var(--apple-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">PayCheckClarity</a>
+  <nav>
+    <a href="/">Calculator</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy-policy.html">Privacy</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>2026 Paycheck Calculator: Free Take-Home Pay Estimator</h1>
+    <p>Enter your gross salary to see exactly what you take home after federal tax, Social Security, Medicare, and state tax — using the official 2026 IRS tax brackets.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-group">
+      <label for="salary">Gross Annual Salary</label>
+      <div class="input-group">
+        <span>$</span>
+        <input type="number" id="salary" placeholder="e.g. 80000" min="0">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="state">State of Residence</label>
+      <select id="state">
+        <option value="TX">Texas (No State Income Tax)</option>
+        <option value="FL">Florida (No State Income Tax)</option>
+        <option value="CA">California (approx.)</option>
+        <option value="NY">New York (approx.)</option>
+        <option value="IL">Illinois (flat 4.95%)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="filing">Filing Status</label>
+      <select id="filing">
+        <option value="single">Single</option>
+        <option value="married">Married Filing Jointly</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="pretax">Annual Pre-tax Deductions (401k, HSA, Health Ins.)</label>
+      <div class="input-group">
+        <span>$</span>
+        <input type="number" id="pretax" value="0" min="0">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="frequency">Pay Frequency</label>
+      <select id="frequency">
+        <option value="26">Bi-weekly (26 Paychecks)</option>
+        <option value="24">Semi-monthly (24 Paychecks)</option>
+        <option value="12">Monthly (12 Paychecks)</option>
+      </select>
+    </div>
+
+    <button class="btn-calc" onclick="calculatePay()">Calculate Net Pay</button>
+  </div>
+
+  <div id="resultBox" class="result-box">
+    <div class="result-title">Estimated 2026 Paycheck Report</div>
+    <div class="result-row"><span>Gross Annual Salary:</span><span id="resGross">$0</span></div>
+    <div class="result-row"><span>Pre-tax Deductions:</span><span id="resPretax">-$0</span></div>
+    <div class="result-row"><span>Standard Deduction (Federal):</span><span id="resStdDed">-$0</span></div>
+
+    <div class="deduction-title">Taxes & FICA (Withholding)</div>
+    <div class="result-row"><span>Federal Income Tax:</span><span id="resFed">-$0</span></div>
+    <div class="result-row"><span>Social Security (6.2%, capped at $184,500):</span><span id="resSS">-$0</span></div>
+    <div class="result-row"><span>Medicare (1.45% + Additional 0.9% if applicable):</span><span id="resMed">-$0</span></div>
+    <div class="result-row"><span>State Income Tax:</span><span id="resState">-$0</span></div>
+
+    <div class="deduction-title">Take-Home Pay Distribution</div>
+    <div class="result-row"><span>Annual Net Income:</span><span id="resNetAnnual" style="font-weight:600;">$0</span></div>
+    <div class="result-row total"><span>Estimated Per Paycheck:</span><span id="resPaycheck">$0</span></div>
+
+    <div class="disclaimer">
+      Estimates only. State tax uses simplified flat proxies (not full progressive brackets), and does not include local/city tax, SDI, or credits. For an exact figure, consult a tax professional or the IRS withholding estimator.
+    </div>
+  </div>
+
+  <!-- AdSense ad unit placeholder — replace with your real <ins class="adsbygoogle"> block after approval -->
+  <div class="ad-slot">Ad placeholder — insert AdSense unit here after approval</div>
+
+  <div class="content">
+    <h2>How Your 2026 Paycheck Is Calculated</h2>
+    <p>Your paycheck goes through several layers of deductions before it reaches your bank account. Understanding each layer helps you plan a budget, compare job offers, and check whether your employer is withholding the right amount.</p>
+
+    <h3>1. Federal Income Tax</h3>
+    <p>The federal government taxes income progressively: each dollar you earn falls into a bracket, and only the dollars inside that bracket are taxed at that bracket's rate. For 2026, the brackets run from 10% up to 37%, and the IRS also lets every filer subtract a standard deduction before any bracket applies — $16,100 for single filers and $32,200 for married couples filing jointly.</p>
+
+    <h3>2. Social Security and Medicare (FICA)</h3>
+    <p>Social Security tax is a flat 6.2% on wages, but only up to a yearly cap — $184,500 for 2026. Anything you earn above that is free of Social Security tax. Medicare tax is 1.45% with no cap at all, and high earners pay an extra 0.9% on income above $200,000 (single) or $250,000 (married filing jointly).</p>
+
+    <h3>3. State Income Tax</h3>
+    <p>Nine states — Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming — charge no state income tax at all. Everywhere else, rates and structures vary widely, from flat rates like Illinois' 4.95% to steeply progressive systems like California's, which climbs into double digits for high earners.</p>
+
+    <h3>4. Pre-tax Deductions</h3>
+    <p>Contributions to a traditional 401(k), HSA, or employer health insurance plan are typically deducted before federal and state tax is calculated, which lowers your taxable income and, in turn, your tax bill — even though the money still leaves your paycheck.</p>
+
+    <h2 id="brackets">2026 Federal Tax Brackets</h2>
+    <table>
+      <tr><th>Rate</th><th>Single</th><th>Married Filing Jointly</th></tr>
+      <tr><td>10%</td><td>$0 – $12,400</td><td>$0 – $24,800</td></tr>
+      <tr><td>12%</td><td>$12,400 – $50,400</td><td>$24,800 – $100,800</td></tr>
+      <tr><td>22%</td><td>$50,400 – $105,700</td><td>$100,800 – $211,400</td></tr>
+      <tr><td>24%</td><td>$105,700 – $201,775</td><td>$211,400 – $403,550</td></tr>
+      <tr><td>32%</td><td>$201,775 – $256,225</td><td>$403,550 – $512,450</td></tr>
+      <tr><td>35%</td><td>$256,225 – $640,600</td><td>$512,450 – $768,700</td></tr>
+      <tr><td>37%</td><td>above $640,600</td><td>above $768,700</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--apple-muted);">Source: IRS Revenue Procedure 2025-32.</p>
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How is take-home pay calculated in the US?</h3>
+      <p>Take-home pay is your gross salary minus federal income tax, Social Security tax (6.2%), Medicare tax (1.45%), any applicable state income tax, and pre-tax deductions such as 401(k) contributions or health insurance premiums.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the 2026 Social Security wage base?</h3>
+      <p>For 2026, Social Security tax applies to the first $184,500 of wages. Earnings above that amount are not subject to the 6.2% Social Security tax, though Medicare tax continues to apply with no cap.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the 2026 standard deduction?</h3>
+      <p>The 2026 standard deduction is $16,100 for single filers and $32,200 for married couples filing jointly, per IRS Revenue Procedure 2025-32.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which states have no income tax?</h3>
+      <p>Nine states currently levy no state income tax: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this calculator accurate enough to replace my employer's payroll withholding?</h3>
+      <p>No. This tool gives a close estimate for planning purposes, but actual withholding depends on your exact W-4 elections, local taxes, benefit elections, and any state-specific rules this simplified calculator does not model. Always check your actual pay stub and consult a tax professional for anything you'll rely on financially.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="/">Calculator</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a href="/privacy-policy.html">Privacy Policy</a>
+  <div class="copy">&copy; 2026 PayCheckClarity. All estimates are for informational purposes only and do not constitute tax advice.</div>
+</footer>
+
+<script>
+  const STANDARD_DEDUCTION = { single: 16100, married: 32200 };
+  const BRACKETS = {
+    single: [
+      [12400, 0.10],
+      [50400, 0.12],
+      [105700, 0.22],
+      [201775, 0.24],
+      [256225, 0.32],
+      [640600, 0.35],
+      [Infinity, 0.37]
+    ],
+    married: [
+      [24800, 0.10],
+      [100800, 0.12],
+      [211400, 0.22],
+      [403550, 0.24],
+      [512450, 0.32],
+      [768700, 0.35],
+      [Infinity, 0.37]
+    ]
+  };
+  const SS_WAGE_BASE_2026 = 184500;
+  const ADDL_MEDICARE_THRESHOLD = { single: 200000, married: 250000 };
+
+  function calcProgressiveTax(taxableIncome, filing) {
+    let tax = 0;
+    let lastLimit = 0;
+    for (const [limit, rate] of BRACKETS[filing]) {
+      if (taxableIncome > lastLimit) {
+        const amountInBracket = Math.min(taxableIncome, limit) - lastLimit;
+        tax += amountInBracket * rate;
+        lastLimit = limit;
+      } else {
+        break;
+      }
+    }
+    return tax;
+  }
+
+  function calculatePay() {
+    const gross = parseFloat(document.getElementById('salary').value) || 0;
+    const pretax = parseFloat(document.getElementById('pretax').value) || 0;
+    const state = document.getElementById('state').value;
+    const filing = document.getElementById('filing').value;
+    const frequency = parseFloat(document.getElementById('frequency').value);
+
+    const stdDeduction = STANDARD_DEDUCTION[filing];
+    const federalTaxableIncome = Math.max(0, gross - pretax - stdDeduction);
+    const fedTax = calcProgressiveTax(federalTaxableIncome, filing);
+
+    const ssWageBase = Math.min(gross, SS_WAGE_BASE_2026);
+    const ssTax = ssWageBase * 0.062;
+
+    let medTax = gross * 0.0145;
+    const addlThreshold = ADDL_MEDICARE_THRESHOLD[filing];
+    if (gross > addlThreshold) {
+      medTax += (gross - addlThreshold) * 0.009;
+    }
+
+    const stateTaxableIncome = Math.max(0, gross - pretax);
+    let stateTax = 0;
+    if (state === 'CA') stateTax = stateTaxableIncome * 0.08;
+    if (state === 'NY') stateTax = stateTaxableIncome * 0.06;
+    if (state === 'IL') stateTax = stateTaxableIncome * 0.0495;
+
+    const totalDeductions = fedTax + ssTax + medTax + stateTax;
+    const netAnnual = Math.max(0, gross - pretax - totalDeductions);
+    const perPaycheck = netAnnual / frequency;
+
+    document.getElementById('resGross').innerText = '$' + gross.toLocaleString();
+    document.getElementById('resPretax').innerText = '-$' + pretax.toLocaleString();
+    document.getElementById('resStdDed').innerText = '-$' + stdDeduction.toLocaleString();
+    document.getElementById('resFed').innerText = '-$' + Math.round(fedTax).toLocaleString();
+    document.getElementById('resSS').innerText = '-$' + Math.round(ssTax).toLocaleString();
+    document.getElementById('resMed').innerText = '-$' + Math.round(medTax).toLocaleString();
+    document.getElementById('resState').innerText = '-$' + Math.round(stateTax).toLocaleString();
+    document.getElementById('resNetAnnual').innerText = '$' + Math.round(netAnnual).toLocaleString();
+    document.getElementById('resPaycheck').innerText = '$' + Math.round(perPaycheck).toLocaleString();
+
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
